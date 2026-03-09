@@ -11,7 +11,7 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family: "Segoe UI", sans-serif;
+font-family:"Segoe UI",sans-serif;
 }
 
 body{
@@ -81,7 +81,7 @@ flex-wrap:wrap;
 justify-content:center;
 }
 
-/* chat message */
+/* chat */
 
 .chat{
 display:none;
@@ -98,6 +98,7 @@ max-width:400px;
 margin:auto;
 line-height:1.6;
 position:relative;
+text-align:left;
 }
 
 .bubble:after{
@@ -108,6 +109,24 @@ left:20px;
 border-left:10px solid transparent;
 border-right:10px solid transparent;
 border-top:10px solid #ff4d6d;
+}
+
+/* back button */
+
+.back{
+margin-top:15px;
+background:#666;
+}
+
+/* small note */
+
+.note{
+position:fixed;
+bottom:15px;
+right:15px;
+font-size:12px;
+color:#444;
+opacity:.8;
 }
 
 /* animation */
@@ -152,7 +171,7 @@ pointer-events:none;
 <div class="opening" id="start">
 
 <h1>Hey Nida 👋</h1>
-<p>Ada pesan kecil untukmu</p>
+<p>Ada pesan kecil buat kamu</p>
 <br>
 
 <button onclick="openPage()">Buka Pesan</button>
@@ -171,7 +190,7 @@ pointer-events:none;
 <div class="actions">
 
 <button onclick="showChat(1)">Baca Pesan</button>
-<button onclick="showChat(2)">Make a Wish</button>
+<button onclick="showChat(2)">Pesan Lagi</button>
 <button onclick="celebrate()">Celebrate 🎉</button>
 
 </div>
@@ -181,35 +200,45 @@ pointer-events:none;
 <div class="chat" id="c1">
 <div class="bubble">
 Happy birthday ya, Teh Nida 🎂  
-Hari ini kamu resmi 22 tahun.
+Sekarang resmi 22 tahun nih.
 
-Semoga di umur yang baru ini,
-banyak hal baik datang ke hidup kamu.
-Lebih banyak tawa, lebih banyak cerita seru,
-dan semoga apa pun yang kamu usahakan
+Semoga di umur yang baru ini
+banyak hal baik datang ke hidup teh nida.
+Lebih banyak tawa,
+lebih banyak cerita seru,
+dan semoga apa pun yang lagi diusahain
 pelan-pelan bisa tercapai.
 
-Semoga hari ini jadi hari yang spesial buat kamu ✨
+Semoga hari ini jadi hari yang spesial buat teh nida ✨
 </div>
+
+<br>
+<button class="back" onclick="backMenu()">Back</button>
 </div>
 
 <!-- message 2 -->
 
 <div class="chat" id="c2">
 <div class="bubble">
-Di umur yang ke-22 ini,
-Semoga hidup Teh Nida ke depannya
-dipenuhi banyak hal-hal baik,
-hal kecil yang bikin senyum
-dan hari-hari yang terasa lebih ringan.
+Semoga hidup teh nida dipenuhi
+banyak kebahagiaan kecil yang berarti.
 
-Semoga juga semua yang lagi Teh Nida perjuangin
+Semoga juga semua yang lagi
+teh nida perjuangin sekarang
 pelan-pelan nemuin jalannya.
-Nggak harus buru-buru,
-yang penting tetap jalan ✨ 🌙
-</div>
+
+Nggak harus buru-buru kok,
+yang penting tetap jalan ✨
 </div>
 
+<br>
+<button class="back" onclick="backMenu()">Back</button>
+</div>
+
+</div>
+
+<div class="note">
+maaf yaa bikinan aku baru bisa kayak gini :)
 </div>
 
 <!-- music -->
@@ -223,21 +252,26 @@ yang penting tetap jalan ✨ 🌙
 /* open page */
 
 function openPage(){
-
 document.getElementById("start").style.display="none"
 document.getElementById("main").style.display="block"
-
 document.getElementById("music").play()
-
 }
 
-/* show message */
+/* show chat */
 
 function showChat(n){
 
 document.querySelectorAll(".chat").forEach(c=>c.style.display="none")
 
 document.getElementById("c"+n).style.display="block"
+
+}
+
+/* back */
+
+function backMenu(){
+
+document.querySelectorAll(".chat").forEach(c=>c.style.display="none")
 
 }
 
